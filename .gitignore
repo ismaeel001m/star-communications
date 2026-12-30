@@ -12,3 +12,6 @@ android-app/.kotlin
 android-app/build
 android-app/app/build
 android-app/local.properties
+
+.vercel
+.env*

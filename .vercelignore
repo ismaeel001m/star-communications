@@ -1,0 +1,7 @@
+.git
+.vercel
+.wrangler
+node_modules
+dist
+android-app
+*.log
