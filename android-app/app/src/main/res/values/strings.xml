@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">STAR COMMUNICATIONS</string>
+    <string name="room_channel_name">Open room</string>
+    <string name="room_channel_desc">Shown while a STAR room is open.</string>
+    <string name="room_notification_title">STAR ROOM OPEN</string>
+</resources>

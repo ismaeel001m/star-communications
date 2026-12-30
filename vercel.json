@@ -1,0 +1,12 @@
+{
+  "framework": "vite",
+  "installCommand": "bun install",
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    {
+      "source": "/((?!downloads/|assets/|images/|fonts/|favicon/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

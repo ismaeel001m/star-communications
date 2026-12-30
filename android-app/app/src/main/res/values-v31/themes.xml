@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StarCommunications" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_screen</item>
+        <item name="android:colorBackground">@color/star_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Android 12+ native splash screen. -->
+        <item name="android:windowSplashScreenBackground">@color/star_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_emblem</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/star_black</item>
+        <item name="android:windowSplashScreenAnimationDuration">300</item>
+    </style>
+</resources>

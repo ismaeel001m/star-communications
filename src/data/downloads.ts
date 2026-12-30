@@ -1,0 +1,33 @@
+export type AndroidBuild = {
+  version: string
+  versionCode: number
+  date: string
+  size: string
+  minAndroid: string
+  url: string
+  sha256: string
+  notes: string[]
+}
+
+// Keep the list ordered from oldest to newest: the page renders in this order.
+// To add a new build, add its APK under public/downloads/android/ and append
+// one entry at the bottom with a higher versionCode.
+export const androidBuilds: AndroidBuild[] = [
+  {
+    version: '0.1.0',
+    versionCode: 1,
+    date: '2026-12-30',
+    size: '17 MB',
+    minAndroid: 'Android 8.0+',
+    url: '/downloads/android/star-communications-0.1.0.apk',
+    sha256: '71ba398e28b6b19fd12b21b7d8145f5530300f78320b5ce7029e2ff557f0d011',
+    notes: [
+      'Local rooms with encrypted text messages and encrypted on-device history.',
+      'Nearby device discovery and direct links on local Wi-Fi.',
+      'QR room sharing: automatic hotspot join and direct link on Android 10+.',
+      'Encrypted file transfer up to 5 MB; received files save to Downloads / STAR Communications.',
+      'Foreground room service with a CLOSE ROOM notification action.',
+      'Debug test build. Not a store release. It does not update itself.',
+    ],
+  },
+]
