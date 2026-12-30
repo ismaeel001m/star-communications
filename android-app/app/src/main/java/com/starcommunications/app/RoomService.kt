@@ -73,6 +73,12 @@ class RoomService : Service() {
         return START_NOT_STICKY
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        // Swiping the app away closes the room, the QR hotspot and this service.
+        closeRoomFromService()
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
         foregroundActive = false
         releaseLocks()

@@ -987,7 +987,7 @@ class LocalRoomManager(
         private const val CONNECT_TIMEOUT_MS = 4_000
         private const val PEER_EXPIRY_POLL_MS = 1_000L
         private const val MAX_SEEN_MESSAGE_IDS = 4096
-        private const val MAX_INCOMING_FILES = 4
+        private const val MAX_INCOMING_FILES = 1
         private const val INCOMPLETE_FILE_TIMEOUT_MS = 60_000L
     }
 }

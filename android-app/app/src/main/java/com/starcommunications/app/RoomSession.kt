@@ -51,6 +51,7 @@ data class StarUiState(
     val qrSharePayload: String? = null,
     val qrShareNotice: String? = null,
     val fileNotice: String? = null,
+    val sendingFile: Boolean = false,
     val loading: Boolean = true,
 )
 
@@ -439,51 +440,59 @@ class RoomSession(context: Context) {
         }
     }
 
-    /** Reads a picked file and sends it to every linked device. */
+    /** Reads a picked file and sends it to every linked device, one at a time. */
     fun sendFile(uri: Uri) {
         val snapshot = _uiState.value
         if (snapshot.activeRoomTag.isEmpty() || !snapshot.room.running) {
             _uiState.update { it.copy(fileNotice = "Open a room before sending a file.") }
             return
         }
-        _uiState.update { it.copy(fileNotice = null) }
+        if (snapshot.sendingFile) {
+            _uiState.update { it.copy(fileNotice = "Wait for the current file to finish sending.") }
+            return
+        }
+        _uiState.update { it.copy(fileNotice = "Sending file...", sendingFile = true) }
         scope.launch {
-            val picked = withContext(Dispatchers.IO) { readPickedFile(uri) }
-            if (picked == null) {
-                _uiState.update { it.copy(fileNotice = "Could not read that file. The limit is 5 MB.") }
-                return@launch
-            }
-            val name = RoomRules.normalizeFileName(picked.name)
-            val mime = RoomRules.normalizeMime(picked.mime)
-            val message = ChatMessage(
-                id = UUID.randomUUID().toString(),
-                roomTag = snapshot.activeRoomTag,
-                senderId = prefs.deviceId,
-                senderName = snapshot.activeDisplayName.ifEmpty { prefs.displayName },
-                text = FileMessage.encode(name, mime, picked.bytes.size.toLong()),
-                sentAt = System.currentTimeMillis(),
-                isMine = true,
-                sentTo = 0,
-            )
-            val inserted = withContext(Dispatchers.IO) { store.insert(message) }
-            if (!inserted) {
-                _uiState.update { it.copy(fileNotice = "Could not save the file message.") }
-                return@launch
-            }
-            _uiState.update { state -> state.copy(messages = state.messages + message) }
-            val sentTo = withContext(Dispatchers.IO) {
-                manager.broadcastFile(message, name, mime, picked.bytes)
-            }
-            if (sentTo > 0) {
-                withContext(Dispatchers.IO) { store.updateSentTo(message.id, sentTo) }
-            }
-            _uiState.update { state ->
-                state.copy(
-                    messages = state.messages.map { existing ->
-                        if (existing.id == message.id) existing.copy(sentTo = sentTo) else existing
-                    },
-                    fileNotice = if (sentTo == 0) "No linked device received the file." else null,
+            try {
+                val picked = withContext(Dispatchers.IO) { readPickedFile(uri) }
+                if (picked == null) {
+                    _uiState.update { it.copy(fileNotice = "Could not read that file. The limit is 5 MB.") }
+                    return@launch
+                }
+                val name = RoomRules.normalizeFileName(picked.name)
+                val mime = RoomRules.normalizeMime(picked.mime)
+                val message = ChatMessage(
+                    id = UUID.randomUUID().toString(),
+                    roomTag = snapshot.activeRoomTag,
+                    senderId = prefs.deviceId,
+                    senderName = snapshot.activeDisplayName.ifEmpty { prefs.displayName },
+                    text = FileMessage.encode(name, mime, picked.bytes.size.toLong()),
+                    sentAt = System.currentTimeMillis(),
+                    isMine = true,
+                    sentTo = 0,
                 )
+                val inserted = withContext(Dispatchers.IO) { store.insert(message) }
+                if (!inserted) {
+                    _uiState.update { it.copy(fileNotice = "Could not save the file message.") }
+                    return@launch
+                }
+                _uiState.update { state -> state.copy(messages = state.messages + message) }
+                val sentTo = withContext(Dispatchers.IO) {
+                    manager.broadcastFile(message, name, mime, picked.bytes)
+                }
+                if (sentTo > 0) {
+                    withContext(Dispatchers.IO) { store.updateSentTo(message.id, sentTo) }
+                }
+                _uiState.update { state ->
+                    state.copy(
+                        messages = state.messages.map { existing ->
+                            if (existing.id == message.id) existing.copy(sentTo = sentTo) else existing
+                        },
+                        fileNotice = if (sentTo == 0) "No linked device received the file." else null,
+                    )
+                }
+            } finally {
+                _uiState.update { it.copy(sendingFile = false) }
             }
         }
     }

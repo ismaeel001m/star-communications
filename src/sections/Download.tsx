@@ -37,7 +37,13 @@ export function Download() {
                 <div>
                   <p className="build-order">
                     BUILD {String(index + 1).padStart(2, '0')} OF {String(builds.length).padStart(2, '0')} ·{' '}
-                    {index === 0 ? 'OLDEST' : 'NEWER'}
+                    {builds.length === 1
+                      ? 'OLDEST'
+                      : index === 0
+                        ? 'OLDEST'
+                        : index === builds.length - 1
+                          ? 'NEWEST'
+                          : 'NEWER'}
                   </p>
                   <h3 className="build-version">STAR COMMUNICATIONS v{build.version}</h3>
                   <p className="build-meta">

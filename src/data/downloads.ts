@@ -30,4 +30,19 @@ export const androidBuilds: AndroidBuild[] = [
       'Debug test build. Not a store release. It does not update itself.',
     ],
   },
+  {
+    version: '0.1.1',
+    versionCode: 2,
+    date: '2026-12-30',
+    size: '13 MB',
+    minAndroid: 'Android 8.0+',
+    url: '/downloads/android/star-communications-0.1.1.apk',
+    sha256: '8b88148b41865d261b43cbb3d2b92f1e63b0be930b12c25a27c38b5ea8463122',
+    notes: [
+      'Swiping the app away now closes the room, stops the service and stops the host hotspot.',
+      'Only one file sends at a time. The FILE button is disabled while sending, and the receiver keeps one incoming file at a time.',
+      'Includes all v0.1.0 features: local rooms, encrypted messages and history, discovery, QR hotspot sharing, 5 MB encrypted files and the CLOSE ROOM notification action.',
+      'Debug test build. Not a store release. It does not update itself.',
+    ],
+  },
 ]

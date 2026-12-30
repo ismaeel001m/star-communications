@@ -238,7 +238,7 @@ fun StarScreen(
 
             MessageComposer(
                 enabled = state.activeRoomTag.isNotEmpty(),
-                fileEnabled = state.room.running,
+                fileEnabled = state.room.running && !state.sendingFile,
                 onSend = onSend,
                 onPickFile = { filePicker.launch(arrayOf("*/*")) },
             )

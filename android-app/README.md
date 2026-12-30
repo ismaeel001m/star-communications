@@ -191,8 +191,10 @@ These limits are real and shown in the app too:
   integrity check is left out of the list.
 - **No history sync.** A newly linked device receives only new messages from
   that point on. Old messages stay on the device that saved them.
-- **Files.** One file at a time, up to 5 MB, sent to all linked devices. The
-  whole file is held in memory while sending or receiving. Files are saved to
+- **Files.** One file at a time in each direction, up to 5 MB, sent to all
+  linked devices. The **FILE** button is disabled while a file is sending, and
+  the receiver keeps only one incomplete incoming file at a time. The whole
+  file is held in memory while sending or receiving. Files are saved to
   **Downloads / STAR Communications** on Android 10+; on Android 8-9 they are
   saved in the app's own files, not the public Downloads folder. There is no
   file picker preview and no cross-platform support. No accounts, cloud, or
