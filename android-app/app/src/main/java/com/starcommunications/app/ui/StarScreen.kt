@@ -74,6 +74,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
+import com.starcommunications.app.BuildConfig
 import com.starcommunications.app.R
 import com.starcommunications.app.StarUiState
 import com.starcommunications.app.model.ChatMessage
@@ -121,6 +122,7 @@ fun StarScreen(
     onDismissQrShare: () -> Unit,
     onQrScanned: (String) -> Unit,
     onSetPeerVerified: (String, Boolean) -> Unit,
+    onOpenDownloadPage: () -> Unit,
 ) {
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
     var scanNotice by rememberSaveable { mutableStateOf<String?>(null) }
@@ -183,6 +185,10 @@ fun StarScreen(
                 .imePadding(),
         ) {
             BrandHeader(room = state.room)
+
+            state.updateVersion?.let { version ->
+                UpdateBanner(version = version, onOpenDownloadPage = onOpenDownloadPage)
+            }
 
             LazyColumn(
                 state = listState,
@@ -279,6 +285,40 @@ fun StarScreen(
             onDismiss = { selectedPeer = null },
         )
     }
+}
+
+@Composable
+private fun UpdateBanner(version: String, onOpenDownloadPage: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF1A0F07))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        Text(
+            text = "NEW TEST BUILD $version AVAILABLE",
+            style = MaterialTheme.typography.titleSmall,
+            color = StarOrange,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = "A newer test build is on the site. Open the download page to get it.",
+            style = MaterialTheme.typography.bodySmall,
+            color = StarMuted,
+        )
+        Spacer(Modifier.height(8.dp))
+        StarButton(
+            text = "OPEN DOWNLOAD PAGE",
+            onClick = onOpenDownloadPage,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(StarLine),
+    )
 }
 
 @Composable
@@ -1270,7 +1310,7 @@ private fun AppFooter() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "STAR COMMUNICATIONS · ANDROID v0.1.0",
+            text = "STAR COMMUNICATIONS · ANDROID v${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 12.sp),
             color = StarMuted,
             textAlign = TextAlign.Center,

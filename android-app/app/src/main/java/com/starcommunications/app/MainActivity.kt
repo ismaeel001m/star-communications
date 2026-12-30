@@ -162,9 +162,15 @@ class MainActivity : ComponentActivity() {
                             continueOpen(contents)
                         }
                     },
+                    onOpenDownloadPage = { openDownloadPage(context) },
                 )
             }
         }
+    }
+
+    private fun openDownloadPage(context: Context) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(UpdateChecker.DOWNLOAD_PAGE_URL))
+        runCatching { context.startActivity(intent) }
     }
 
     private fun openAppSettings(context: Context) {

@@ -52,6 +52,7 @@ data class StarUiState(
     val qrShareNotice: String? = null,
     val fileNotice: String? = null,
     val sendingFile: Boolean = false,
+    val updateVersion: String? = null,
     val loading: Boolean = true,
 )
 
@@ -125,6 +126,13 @@ class RoomSession(context: Context) {
                 } else {
                     current.copy(loading = false)
                 }
+            }
+        }
+
+        scope.launch {
+            val latest = withContext(Dispatchers.IO) { UpdateChecker.fetch() } ?: return@launch
+            if (UpdateChecker.isNewer(latest, BuildConfig.VERSION_CODE)) {
+                _uiState.update { it.copy(updateVersion = latest.versionName) }
             }
         }
 

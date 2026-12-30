@@ -45,4 +45,18 @@ export const androidBuilds: AndroidBuild[] = [
       'Debug test build. Not a store release. It does not update itself.',
     ],
   },
+  {
+    version: '0.1.2',
+    versionCode: 3,
+    date: '2026-12-30',
+    size: '13 MB',
+    minAndroid: 'Android 8.0+',
+    url: '/downloads/android/star-communications-0.1.2.apk',
+    sha256: '25a81a3ff5508d5141a143a5f2ff87f55dafead0fb855807e41310a5f1eb0353',
+    notes: [
+      'Adds an in-app update check. At app start, the app reads the small version file on the site over HTTPS and shows a banner with an OPEN DOWNLOAD PAGE link when a newer test build exists.',
+      'Includes all v0.1.1 fixes: swipe away closes the room, service and hotspot, and only one file transfers at a time.',
+      'Debug test build. Not a store release. It does not install updates by itself.',
+    ],
+  },
 ]

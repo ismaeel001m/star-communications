@@ -1,4 +1,4 @@
-# STAR COMMUNICATIONS — Android app (v0.1.0)
+# STAR COMMUNICATIONS — Android app (v0.1.2)
 
 **CONNECT LOCALLY. COMMUNICATE FREELY.**  
 Created by ISMAEEL M.
@@ -24,6 +24,12 @@ not change the website. The first build contains two working parts:
    5 MB), and it is encrypted, sent in chunks to every linked device, and
    saved under **Downloads / STAR Communications** on Android 10+ (app
    storage on Android 8-9).
+5. **Update check** — when the app starts, it reads the small version file
+   at `https://star-communications.vercel.app/downloads/android/latest.json`
+   over HTTPS. If the file has a newer version code, the app shows a banner
+   with an **OPEN DOWNLOAD PAGE** button. The check sends no device data and
+   does not download or install an APK. Messages and files stay on the local
+   Wi-Fi or hotspot.
 
 The UI uses the official orange pixel logo, Silkscreen and IBM Plex Mono, with
 an orange CRT look. The app opens on a native launch screen with the official
@@ -198,7 +204,8 @@ These limits are real and shown in the app too:
   **Downloads / STAR Communications** on Android 10+; on Android 8-9 they are
   saved in the app's own files, not the public Downloads folder. There is no
   file picker preview and no cross-platform support. No accounts, cloud, or
-  internet fallback.
+  internet fallback. The only internet request is the version-file check at
+  app start; messages and files never use the internet.
 - **Hotspot sharing.** Automatic hotspot join needs Android 10+; Android 8-9
   needs both phones on the same Wi-Fi or a manually shared hotspot. Android
   shows its own confirmation prompt when joining the host hotspot. The host
